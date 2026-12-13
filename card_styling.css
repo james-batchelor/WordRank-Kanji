@@ -13,6 +13,9 @@
   /* Use katakana in furigana */
   --furigana-katakana-enabled: 0;
 
+  /* Mark top 5/10k frequency vocabs on card fronts */
+  --front-freq-marker-enabled: 0;
+
 }
 
 
@@ -331,6 +334,22 @@ ruby > rt {
     3.5ch
     minmax(7.5ch, auto)
     1fr;
+}
+.card-front--recognition .v-percent--core {
+  opacity: var(--front-freq-marker-enabled);
+}
+.card-front--recognition .v-percent--core::before {
+  content: '✦';
+  -webkit-text-fill-color: currentColor;
+}
+.card-front--recognition .v-percent--mid {
+  opacity: var(--front-freq-marker-enabled);
+}
+.card-front--recognition .v-percent--mid::before {
+  content: '●';
+  position: relative;
+  left: 0.13em;
+  -webkit-text-fill-color: currentColor;
 }
 .card-front--recognition .pitch-heiban,
 .card-front--recognition .pitch-atamadaka,
